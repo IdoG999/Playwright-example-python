@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+.env
+.pytest_cache/
+.cursor/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Jenkins (parity with TS repo)
+jenkins/.env
+jenkins/build-artifacts/playwright-report/
+jenkins/build-artifacts/junit.xml
+jenkins/build-artifacts/results.json
