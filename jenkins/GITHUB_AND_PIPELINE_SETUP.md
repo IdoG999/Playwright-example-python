@@ -130,7 +130,7 @@ This allows Jenkins to run builds automatically when you push to GitHub. For Jen
 
 1. Open the pipeline job
 2. Click **Build Now**
-3. The first build checks out the repo and runs `pip install` and `pytest` inside the Playwright **Python** Docker container (`Jenkinsfile` → `Test` stage)
+3. The first build checks out the repo and runs `apt-get install` for Python, then `pip` / `pytest` inside the **same** Playwright Docker image as the TypeScript repo: `mcr.microsoft.com/playwright:v1.58.2-noble` (`Jenkinsfile` → `Test` stage)
 4. View the **Playwright Report** link on the build page (needs **HTML Publisher** plugin), or open archived artifacts under `jenkins/build-artifacts/`
 
 ---

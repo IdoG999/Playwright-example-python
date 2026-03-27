@@ -16,7 +16,7 @@ pipeline {
         stage('Test') {
             agent {
                 docker {
-                    image 'mcr.microsoft.com/playwright/python:v1.58.0-noble'
+                    image 'mcr.microsoft.com/playwright:v1.58.2-noble'
                     args '-u root'
                     reuseNode true
                 }
@@ -25,14 +25,24 @@ pipeline {
                 CI = 'true'
             }
             steps {
-                sh 'python3 -m pip install --upgrade pip'
-                sh 'python3 -m pip install -r requirements.txt'
-                sh 'python3 -m playwright install chromium'
-                sh 'mkdir -p test-results playwright-report'
-                sh '''python3 -m pytest tests/ --browser=chromium -v \\
-                    --junitxml=test-results/junit.xml \\
-                    --html=playwright-report/index.html --self-contained-html \\
-                    --json-report --json-report-file=test-results/results.json'''
+                sh '''
+                    set -e
+                    apt-get update
+                    DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-pip python3-venv
+                '''
+                sh '''
+                    set -e
+                    python3 -m venv .jenkins-venv
+                    . .jenkins-venv/bin/activate
+                    python -m pip install --upgrade pip
+                    python -m pip install -r requirements.txt
+                    python -m playwright install chromium
+                    mkdir -p test-results playwright-report
+                    python -m pytest tests/ --browser=chromium -v \
+                        --junitxml=test-results/junit.xml \
+                        --html=playwright-report/index.html --self-contained-html \
+                        --json-report --json-report-file=test-results/results.json
+                '''
             }
         }
     }

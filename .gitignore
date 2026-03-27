@@ -3,6 +3,7 @@ __pycache__/
 .Python
 .venv/
 venv/
+.jenkins-venv/
 .env
 .pytest_cache/
 .cursor/
